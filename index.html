@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RESTART · Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="sb-root">
+
+    <!-- SIDEBAR -->
+    <nav class="sb-sidebar">
+      <div class="sb-sidebar-header">
+        <div class="sb-logo-text">///__DESIGN SYSTEM</div>
+        <div class="sb-version">RESTART Brand System · v2.0</div>
+      </div>
+
+      <div class="sb-nav-section">
+        <div class="sb-nav-label">Foundation</div>
+        <button class="sb-nav-item active" onclick="showPanel('tokens', this)">Colores</button>
+        <button class="sb-nav-item" onclick="showPanel('typography', this)">Tipografía</button>
+        <button class="sb-nav-item" onclick="showPanel('syntax', this)">Marcadores</button>
+        <button class="sb-nav-item" onclick="showPanel('textures', this)">Texturas</button>
+        <button class="sb-nav-item" onclick="showPanel('claim', this)">Claim de Marca</button>
+      </div>
+
+      <div class="sb-nav-section">
+        <div class="sb-nav-label">Components</div>
+        <button class="sb-nav-item" onclick="showPanel('buttons', this)">Button</button>
+        <button class="sb-nav-item" onclick="showPanel('badges', this)">Badge</button>
+        <button class="sb-nav-item" onclick="showPanel('input', this)">Input / Search</button>
+        <button class="sb-nav-item" onclick="showPanel('filters', this)">Filter Button</button>
+        <button class="sb-nav-item" onclick="showPanel('cards', this)">Card</button>
+        <button class="sb-nav-item" onclick="showPanel('metrics', this)">Metric Block</button>
+      </div>
+
+      <div class="sb-nav-section">
+        <div class="sb-nav-label">Brand</div>
+        <button class="sb-nav-item" onclick="showPanel('voice', this)">Voice &amp; Tone</button>
+        <button class="sb-nav-item" onclick="showPanel('layout', this)">Layout Rules</button>
+      </div>
+
+      <div class="sb-nav-section">
+        <div class="sb-nav-label">Para tu IA</div>
+        <button class="sb-nav-item ai-btn" onclick="showPanel('ai', this)">⚡ AI Prompts</button>
+      </div>
+    </nav>
+
+    <!-- MAIN -->
+    <div class="sb-main">
+      <div class="sb-toolbar">
+        <span id="breadcrumb">Foundation / Colores</span>
+        &nbsp;·&nbsp; RESTART Brand System v2
+      </div>
+
+      <!-- TOKENS -->
+      <div id="panel-tokens" class="panel active">
+        <div class="sb-canvas col">
+          <div>
+            <p class="canvas-label">Paleta Principal</p>
+            <div class="token-grid">
+              <div class="token-swatch">
+                <div class="token-color" style="background:#0000FF;"></div>
+                <div class="token-name">Azul Principal</div>
+                <div class="token-hex">#0000FF</div>
+                <div class="token-note">Pantone 656C</div>
+              </div>
+              <div class="token-swatch">
+                <div class="token-color" style="background:#EDEFFE;border-color:#999;"></div>
+                <div class="token-name">Cream</div>
+                <div class="token-hex">#EDEFFE</div>
+                <div class="token-note">C8 M6 Y0 K0</div>
+              </div>
+              <div class="token-swatch">
+                <div class="token-color" style="background:#1F1F1F;"></div>
+                <div class="token-name">Dark</div>
+                <div class="token-hex">#1F1F1F</div>
+                <div class="token-note">Pantone Black C</div>
+              </div>
+              <div class="token-swatch">
+                <div class="token-color" style="background:#253D8B;"></div>
+                <div class="token-name">Alt (Print)</div>
+                <div class="token-hex">#253D8B</div>
+                <div class="token-restricted">⚠ Solo print/pres.</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="canvas-label">Combinaciones válidas</p>
+            <div class="combo-grid">
+              <div class="combo" style="background:#0000FF;color:#EDEFFE;border-color:#EDEFFE;">Azul + Cream</div>
+              <div class="combo" style="background:#EDEFFE;color:#0000FF;border-color:#1F1F1F;">Cream + Azul</div>
+              <div class="combo" style="background:#1F1F1F;color:#EDEFFE;border-color:#EDEFFE;">Dark + Cream</div>
+            </div>
+          </div>
+          <div>
+            <p class="canvas-label">Sombras offset (sin blur)</p>
+            <div class="shadow-grid">
+              <div class="shadow-demo" style="box-shadow:4px 4px 0 #1F1F1F;border-color:#1F1F1F;">4px dark</div>
+              <div class="shadow-demo" style="box-shadow:8px 8px 0 #1F1F1F;border-color:#1F1F1F;">8px dark</div>
+              <div class="shadow-demo" style="background:#0000FF;color:#EDEFFE;box-shadow:4px 4px 0 #EDEFFE;border-color:#EDEFFE;">4px cream</div>
+              <div class="shadow-demo" style="background:#1F1F1F;color:#EDEFFE;box-shadow:8px 8px 0 #EDEFFE;border-color:#EDEFFE;">8px cream</div>
+            </div>
+          </div>
+        </div>
+        <div class="sb-docs">
+          <h3>Reglas de uso</h3>
+          <table class="props-table">
+            <tr><th>Token</th><th>Valor</th><th>Uso</th></tr>
+            <tr><td><code>--blue</code></td><td><code>#0000FF</code></td><td>Fondo base, botones secundarios, acentos. Uso libre.</td></tr>
+            <tr><td><code>--cream</code></td><td><code>#EDEFFE</code></td><td>Reemplaza al blanco. Usar siempre en lugar de #FFFFFF.</td></tr>
+            <tr><td><code>--dark</code></td><td><code>#1F1F1F</code></td><td>Texto, sombras, casos puntuales. Opcional.</td></tr>
+            <tr><td><code>--blue-alt</code></td><td><code>#253D8B</code></td><td><span class="badge-red">Restringido</span> Solo impresión. Requiere aprobación de marca.</td></tr>
+            <tr><td><code>border</code></td><td><code>2px solid</code></td><td>Siempre 2px. Sin border-radius. Nunca 1px.</td></tr>
+            <tr><td><code>shadow</code></td><td><code>Xpx Xpx 0 color</code></td><td>Offset duro sin blur. 4px = small, 8px = large.</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- TYPOGRAPHY -->
+      <div id="panel-typography" class="panel">
+        <div class="sb-canvas col">
+          <div class="warning-box">
+            ⚠ <strong>PP NeueBit</strong> es la fuente oficial (licencia Pangram Pangram). <strong>VT323</strong> es el fallback gratuito para web.
+          </div>
+          <div>
+            <p class="canvas-label">Nivel 1 — PP NeueBit Bold · Titulares</p>
+            <div class="type-display" style="font-size:48px;">SOLUCIONES DE NEGOCIO</div>
+            <div class="type-meta">PP NeueBit Bold · 48–96px · uppercase · line-height 0.85</div>
+          </div>
+          <div>
+            <p class="canvas-label">Nivel 2 — PP NeueBit Regular · Bajadas</p>
+            <div class="type-display" style="font-size:26px;">///__FILTROS &nbsp;[ 4 ] &nbsp;&gt;&gt;&gt;&gt; DEMOS ACTIVAS</div>
+            <div class="type-meta">PP NeueBit Regular · 24–36px · uppercase</div>
+          </div>
+          <div>
+            <p class="canvas-label">Nivel 3 — Inter · Cuerpo y UI</p>
+            <div style="font-family:'Inter',sans-serif;font-size:15px;font-weight:600;color:#1F1F1F;">Donde los procesos se vuelven inteligencia.</div>
+            <div style="font-family:'Inter',sans-serif;font-size:13px;font-weight:400;color:#555;margin-top:4px;">Analiza imágenes en tienda para estimar perfil demográfico...</div>
+            <div class="type-meta">Inter Regular / Semibold · 12–16px</div>
+          </div>
+          <div>
+            <p class="canvas-label">Monofont — Texturas ASCII</p>
+            <div style="font-family:monospace;font-size:13px;color:#0000FF;letter-spacing:0.05em;">01001100 01101111 &nbsp; /////// &nbsp; ====== &nbsp; ▨▨▨▨▨</div>
+            <div class="type-meta">Monospace de ancho fijo · Solo para texturas de fondo</div>
+          </div>
+        </div>
+        <div class="sb-docs">
+          <h3>Jerarquía tipográfica</h3>
+          <table class="props-table">
+            <tr><th>Nivel</th><th>Fuente</th><th>Fallback</th><th>Tamaño</th><th>Uso</th></tr>
+            <tr><td><span class="badge-blue">H1</span></td><td>PP NeueBit Bold</td><td>VT323</td><td>48–96px</td><td>Titulares hero</td></tr>
+            <tr><td><span class="badge-blue">H2</span></td><td>PP NeueBit Regular</td><td>VT323</td><td>24–40px</td><td>Subtítulos, etiquetas</td></tr>
+            <tr><td><span class="badge-gray">Body</span></td><td>Inter Semibold/Bold</td><td>—</td><td>12–16px</td><td>Labels, botones, UI</td></tr>
+            <tr><td><span class="badge-gray">Text</span></td><td>Inter Regular</td><td>—</td><td>12–15px</td><td>Descripción, cuerpo</td></tr>
+            <tr><td><span class="badge-gray">ASCII</span></td><td>Monospace</td><td>monospace</td><td>10–14px</td><td>Texturas de fondo únicamente</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- SYNTAX -->
+      <div id="panel-syntax" class="panel">
+        <div class="sb-canvas" style="background:#0000FF;flex-direction:column;gap:0;">
+          <div class="syn-header">// SISTEMA DE MARCADORES GRÁFICOS</div>
+          <div class="syn-item"><span class="syn-code">///__</span><div><div class="syn-name">Encabezado de sección</div><div class="syn-ex">///__Colores &nbsp; ///__Logo &nbsp; ///__Claim</div></div></div>
+          <div class="syn-item"><span class="syn-code">&gt;&gt;&gt;&gt;</span><div><div class="syn-name">Acción o continuación</div><div class="syn-ex">&gt;&gt;&gt;&gt; DEMOS ACTIVAS</div></div></div>
+          <div class="syn-item"><span class="syn-code">&lt;</span><div><div class="syn-name">Ítem de lista / línea de código</div><div class="syn-ex">&lt; RESTART / MANIFIESTO. &nbsp; &lt; 01 / MENSAJE.</div></div></div>
+          <div class="syn-item"><span class="syn-code">[/&gt;]</span><div><div class="syn-name">Identificador de marca</div><div class="syn-ex">[/&gt; Brand Guidelines</div></div></div>
+          <div class="syn-item"><span class="syn-code">[ X ]</span><div><div class="syn-name">Valor activo / seleccionado</div><div class="syn-ex">[ Todas ] &nbsp; [ 4 ] &nbsp; [ ESPACIO INTERACTIVO ]</div></div></div>
+          <div class="syn-item"><span class="syn-code">■ ▨</span><div><div class="syn-name">Elementos decorativos de píxel</div><div class="syn-ex">■▨▨▨ como bordes y separadores</div></div></div>
+          <div class="syn-item" style="border-bottom:none;"><span class="syn-code">//___</span><div><div class="syn-name">Footer / cierre de sección</div><div class="syn-ex">// _________________////////[*]</div></div></div>
+        </div>
+        <div class="sb-docs">
+          <h3>Reglas de uso</h3>
+          <table class="props-table">
+            <tr><th>Regla</th><th>Detalle</th></tr>
+            <tr><td>Fuente</td><td>Siempre en PP NeueBit o VT323. Nunca en Inter.</td></tr>
+            <tr><td>Color</td><td>Sobre azul → cream. Sobre cream/blanco → azul o dark.</td></tr>
+            <tr><td>Jerarquía</td><td>Los marcadores son apoyo. Nunca más prominentes que el título.</td></tr>
+            <tr><td>Consistencia</td><td>Mismo marcador para el mismo nivel semántico en toda la app.</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- TEXTURES -->
+      <div id="panel-textures" class="panel">
+        <div class="sb-canvas col">
+          <div>
+            <p class="canvas-label">Textura Binaria (fondo hero)</p>
+            <div class="tex-preview" style="background:#0000FF;border-color:#EDEFFE;color:#EDEFFE;">
+              <div class="tex-bg-binary"></div>
+              <div class="tex-overlay-text">TEXTO SOBRE TEXTURA</div>
+            </div>
+            <div class="type-meta">Opacity: 0.10–0.20 · Nunca superar 0.20</div>
+          </div>
+          <div>
+            <p class="canvas-label">Textura Grid (header de cards)</p>
+            <div style="width:200px;height:60px;background:#0000FF;border:2px solid #EDEFFE;position:relative;overflow:hidden;">
+              <div style="position:absolute;inset:0;background-image:linear-gradient(#EDEFFE 1px,transparent 1px),linear-gradient(90deg,#EDEFFE 1px,transparent 1px);background-size:16px 16px;opacity:0.15;"></div>
+            </div>
+            <div class="type-meta">Grid 16×16px · Opacity: 0.15–0.20</div>
+          </div>
+          <div>
+            <p class="canvas-label">Elementos Modulares de Píxel</p>
+            <div style="display:flex;gap:20px;flex-wrap:wrap;">
+              <div><div class="pixel-pattern">▨▨▨▨▨▨▨▨<br>▨▨▨▨▨▨▨▨<br>▨▨▨▨▨▨▨▨</div><div class="type-meta">Patrón ▨</div></div>
+              <div><div class="pixel-pattern">////////<br>////////<br>////////</div><div class="type-meta">Patrón /</div></div>
+              <div><div class="pixel-pattern">■ ■ ■ ■<br>■ ■ ■ ■<br>■ ■ ■ ■</div><div class="type-meta">Patrón ■</div></div>
+              <div><div class="pixel-pattern" style="font-size:12px;">* * * * * *<br>* * * * * *<br>* * * * * *</div><div class="type-meta">Patrón *</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="sb-docs">
+          <h3>Reglas de texturas</h3>
+          <table class="props-table">
+            <tr><th>Regla</th><th>Valor</th></tr>
+            <tr><td>Opacidad máxima</td><td><code>0.20</code> — nunca más. Apoyo, nunca protagonista.</td></tr>
+            <tr><td>Legibilidad</td><td>El texto principal siempre debe ser legible sobre la textura.</td></tr>
+            <tr><td>Interacción</td><td>Pueden convivir con imágenes como máscara o superposición.</td></tr>
+            <tr><td>Escalado</td><td>Cuadrados perfectos. Mantener proporción de retícula.</td></tr>
+            <tr><td>Carácter ASCII</td><td>Repetir un solo caracter o frase corta. No mezclar estilos.</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- CLAIM -->
+      <div id="panel-claim" class="panel">
+        <div class="sb-canvas col">
+          <div>
+            <p class="canvas-label">Versión completa</p>
+            <div class="claim-box">
+              <div class="claim-prefix">RESTART /</div>
+              <div class="claim-main">TU COMPAÑÍA EN IA.</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;">
+            <div>
+              <p class="canvas-label">Sobre azul</p>
+              <div style="background:#0000FF;border:2px solid #EDEFFE;padding:16px 20px;">
+                <div style="font-family:'VT323',monospace;font-size:13px;color:rgba(237,239,254,0.6);margin-bottom:2px;">RESTART /</div>
+                <div style="font-family:'VT323',monospace;font-size:24px;color:#EDEFFE;">TU COMPAÑÍA EN IA.</div>
+              </div>
+            </div>
+            <div>
+              <p class="canvas-label">Logo + Tagline</p>
+              <div style="background:#0000FF;border:2px solid #EDEFFE;padding:16px 20px;">
+                <div style="font-family:'Inter',sans-serif;font-size:20px;font-weight:900;color:#EDEFFE;">RE<strong>START</strong></div>
+                <div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:#EDEFFE;letter-spacing:0.15em;text-transform:uppercase;margin-top:2px;">TU COMPAÑÍA EN <strong>IA.</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sb-docs">
+          <h3>Reglas del Claim</h3>
+          <table class="props-table">
+            <tr><th>Elemento</th><th>Tipografía</th><th>Detalle</th></tr>
+            <tr><td>Prefijo "RESTART /"</td><td>PP NeueBit Regular</td><td>Menor peso visual. Color al 60% de opacidad sobre azul.</td></tr>
+            <tr><td>Claim "TU COMPAÑÍA EN IA."</td><td>PP NeueBit Bold</td><td>Mayor peso. "IA." siempre en negrita.</td></tr>
+            <tr><td>Versión logo + tagline</td><td>Inter Bold / Black</td><td>"RE" regular, "START" bold. "IA." bold en tagline.</td></tr>
+            <tr><td>Separador</td><td>—</td><td>Barra <code>|</code> o slash <code>/</code> entre RESTART y el claim.</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- BUTTONS -->
+      <div id="panel-buttons" class="panel">
+        <div class="sb-canvas" style="gap:16px;align-items:center;flex-wrap:wrap;">
+          <button class="rst-btn rst-btn-primary">▶ Ejecutar Demo</button>
+          <button class="rst-btn rst-btn-secondary">← Volver al Hub</button>
+          <button class="rst-btn rst-btn-ghost">&gt; Iniciar Proceso</button>
+          <button class="rst-btn rst-btn-danger">✕ Reiniciar</button>
+        </div>
+        <div class="sb-docs">
+          <h3>Variantes</h3>
+          <table class="props-table">
+            <tr><th>Variante</th><th>Fondo</th><th>Texto</th><th>Sombra</th><th>Hover</th></tr>
+            <tr><td><span class="badge-blue">primary</span></td><td><code>#EDEFFE</code></td><td><code>#0000FF</code></td><td>dark 4px</td><td>bg → dark, texto → cream</td></tr>
+            <tr><td><span class="badge-blue">secondary</span></td><td><code>#0000FF</code></td><td><code>#EDEFFE</code></td><td>cream 4px</td><td>bg → cream, texto → blue</td></tr>
+            <tr><td><span class="badge-gray">ghost</span></td><td><code>#0000FF</code></td><td><code>#EDEFFE</code></td><td>ninguna</td><td>bg → cream, texto → blue</td></tr>
+            <tr><td><span class="badge-gray">danger</span></td><td><code>#1F1F1F</code></td><td><code>#EDEFFE</code></td><td>cream 4px</td><td>—</td></tr>
+          </table>
+          <h3>Propiedades fijas</h3>
+          <table class="props-table">
+            <tr><th>Propiedad</th><th>Valor</th></tr>
+            <tr><td>Font</td><td><code>Inter 700</code>, uppercase, letter-spacing 0.05em</td></tr>
+            <tr><td>Border</td><td><code>2px solid</code> — siempre presente</td></tr>
+            <tr><td>Border-radius</td><td><code>0</code> — nunca redondeado</td></tr>
+            <tr><td>Padding</td><td><code>9px 18px</code></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- BADGES -->
+      <div id="panel-badges" class="panel">
+        <div class="sb-canvas" style="gap:10px;align-items:center;flex-wrap:wrap;">
+          <span class="rst-badge rst-badge-vertical">Retail</span>
+          <span class="rst-badge rst-badge-vertical">Salud</span>
+          <span class="rst-badge rst-badge-tech">Vision AI</span>
+          <span class="rst-badge rst-badge-tech">LLM + RAG</span>
+          <span class="rst-badge rst-badge-kpi">KPI_</span>
+        </div>
+        <div class="sb-docs">
+          <h3>Variantes</h3>
+          <table class="props-table">
+            <tr><th>Tipo</th><th>Fondo</th><th>Texto</th><th>Fuente</th><th>Uso</th></tr>
+            <tr><td><span class="badge-gray">vertical</span></td><td><code>#1F1F1F</code></td><td><code>#EDEFFE</code></td><td>Inter bold</td><td>Industria / vertical del caso de uso</td></tr>
+            <tr><td><span class="badge-blue">tech</span></td><td><code>#0000FF</code></td><td><code>#EDEFFE</code></td><td>PP NeueBit (VT323)</td><td>Stack tecnológico</td></tr>
+            <tr><td><span class="badge-gray">kpi</span></td><td><code>#EDEFFE</code></td><td><code>#0000FF</code></td><td>Inter bold</td><td>Etiqueta de métrica</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- INPUT -->
+      <div id="panel-input" class="panel">
+        <div class="sb-canvas">
+          <div style="background:#0000FF;padding:24px;border:2px solid #EDEFFE;">
+            <div class="rst-input-wrap">
+              <div class="rst-input-icon">🔍</div>
+              <input class="rst-input" placeholder="Buscar demos, verticales..." />
+            </div>
+          </div>
+        </div>
+        <div class="sb-docs">
+          <h3>Anatomía</h3>
+          <table class="props-table">
+            <tr><th>Parte</th><th>Valor</th></tr>
+            <tr><td>Wrapper border</td><td><code>2px solid #EDEFFE</code></td></tr>
+            <tr><td>Wrapper background</td><td><code>#0000FF</code></td></tr>
+            <tr><td>Shadow</td><td><code>4px 4px 0 #1F1F1F</code></td></tr>
+            <tr><td>Ícono (bloque izq.)</td><td>bg <code>#EDEFFE</code>, color <code>#0000FF</code></td></tr>
+            <tr><td>Texto</td><td><code>#EDEFFE</code>, placeholder 60% opacity</td></tr>
+            <tr><td>Border-radius</td><td><code>0</code></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- FILTERS -->
+      <div id="panel-filters" class="panel">
+        <div class="sb-canvas" style="background:#0000FF;flex-direction:column;gap:5px;align-items:flex-start;">
+          <button class="rst-filter-btn active">[ Todas ]</button>
+          <button class="rst-filter-btn">Finanzas</button>
+          <button class="rst-filter-btn">Retail</button>
+          <button class="rst-filter-btn">Salud</button>
+          <button class="rst-filter-btn">Legal</button>
+        </div>
+        <div class="sb-docs">
+          <h3>Estados</h3>
+          <table class="props-table">
+            <tr><th>Estado</th><th>Estilo</th></tr>
+            <tr><td>Default</td><td>bg <code>#0000FF</code>, border/texto <code>#EDEFFE</code></td></tr>
+            <tr><td>Active / Hover</td><td>bg <code>#EDEFFE</code>, texto <code>#0000FF</code>, <code>translateX(4px)</code>, shadow dark 4px</td></tr>
+            <tr><td>Label activo</td><td>Envuelto en corchetes: <code>[ Todas ]</code></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- CARDS -->
+      <div id="panel-cards" class="panel">
+        <div class="sb-canvas" style="gap:24px;align-items:flex-start;flex-wrap:wrap;">
+          <div class="rst-card rst-card-dark">
+            <div class="rst-card-header rst-card-header-dark">
+              <div class="rst-card-grid"></div>
+              <div style="display:flex;justify-content:space-between;position:relative;z-index:1;">
+                <span class="rst-badge rst-badge-vertical">Retail</span>
+                <span class="rst-badge rst-badge-tech">Vision AI</span>
+              </div>
+              <div class="rst-ascii-dim">01001100 01101111</div>
+            </div>
+            <div class="rst-card-body">
+              <div class="rst-card-title-d">PERFILADOR DE CLIENTE</div>
+              <div class="rst-card-desc-d">Analiza imágenes en tienda para estimar perfil demográfico y patrones de comportamiento...</div>
+            </div>
+            <div class="rst-card-footer rst-card-footer-d">
+              <button class="rst-card-cta rst-card-cta-d">▶ Ejecutar Demo</button>
+              <button class="rst-card-arrow" style="color:#EDEFFE;">→</button>
+            </div>
+          </div>
+          <div class="rst-card rst-card-light">
+            <div class="rst-card-header rst-card-header-light">
+              <div class="rst-card-grid"></div>
+              <div style="display:flex;justify-content:space-between;position:relative;z-index:1;">
+                <span class="rst-badge rst-badge-kpi">Todas</span>
+                <span class="rst-badge rst-badge-tech">Voice AI</span>
+              </div>
+              <div class="rst-ascii-dim">11101010 00111011</div>
+            </div>
+            <div class="rst-card-body">
+              <div class="rst-card-title-l">AGENTES TELEFÓNICOS</div>
+              <div class="rst-card-desc-l">Agentes de IA que ejecutan campañas de contacto telefónico de forma autónoma...</div>
+            </div>
+            <div class="rst-card-footer rst-card-footer-l">
+              <button class="rst-card-cta rst-card-cta-l">▶ Ejecutar Demo</button>
+              <button class="rst-card-arrow" style="color:#1F1F1F;">→</button>
+            </div>
+          </div>
+        </div>
+        <div class="sb-docs">
+          <h3>Alternancia dark / light</h3>
+          <table class="props-table">
+            <tr><th>Variante</th><th>Índice par (0,2...)</th><th>Índice impar (1,3...)</th></tr>
+            <tr><td>Body bg</td><td><code>#EDEFFE</code> (light)</td><td><code>#1F1F1F</code> (dark)</td></tr>
+            <tr><td>Header bg</td><td><code>#1F1F1F</code></td><td><code>#0000FF</code></td></tr>
+            <tr><td>Border</td><td><code>#1F1F1F</code></td><td><code>#EDEFFE</code></td></tr>
+            <tr><td>Shadow offset</td><td><code>8px 8px 0 #1F1F1F</code></td><td><code>8px 8px 0 #EDEFFE</code></td></tr>
+            <tr><td>Hover</td><td colspan="2"><code>translateY(-4px)</code>, sombra 10px</td></tr>
+          </table>
+          <h3>Textura del header</h3>
+          <table class="props-table">
+            <tr><th>Propiedad</th><th>Valor</th></tr>
+            <tr><td>background-image</td><td>Grid de líneas #EDEFFE 1px, cada 16px</td></tr>
+            <tr><td>opacity</td><td><code>0.15</code></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- METRICS -->
+      <div id="panel-metrics" class="panel">
+        <div class="sb-canvas" style="background:#0000FF;gap:14px;flex-wrap:wrap;">
+          <div class="rst-metric"><div class="rst-metric-label">↑ Conversión</div><div class="rst-metric-val">+18–32%</div></div>
+          <div class="rst-metric"><div class="rst-metric-label">↓ Costo x contacto</div><div class="rst-metric-val">-35–60%</div></div>
+          <div class="rst-metric"><div class="rst-metric-label">↑ Automatización</div><div class="rst-metric-val">+80%</div></div>
+        </div>
+        <div class="sb-docs">
+          <h3>Propiedades</h3>
+          <table class="props-table">
+            <tr><th>Propiedad</th><th>Valor</th></tr>
+            <tr><td>Fondo</td><td><code>#1F1F1F</code></td></tr>
+            <tr><td>Border</td><td><code>2px solid #EDEFFE</code></td></tr>
+            <tr><td>Shadow</td><td><code>6px 6px 0 #EDEFFE</code></td></tr>
+            <tr><td>Label</td><td>Inter 10px bold uppercase, cream/60%</td></tr>
+            <tr><td>Valor</td><td>PP NeueBit (VT323) 28–32px, cream</td></tr>
+            <tr><td>↑ ícono</td><td>bg cream, texto blue</td></tr>
+            <tr><td>↓ ícono</td><td>bg blue, texto cream</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- VOICE & TONE -->
+      <div id="panel-voice" class="panel">
+        <div class="sb-canvas" style="background:#0000FF;flex-direction:column;gap:0;">
+          <div class="syn-header">// MENSAJES DE MARCA · RESTART</div>
+          <div class="msg-grid">
+            <div class="msg-item"><div class="msg-num">&lt; 01 / MENSAJE.</div><div class="msg-text">Si tu meta con la IA no son KPIs, tu empresa está en la carrera incorrecta.</div></div>
+            <div class="msg-item"><div class="msg-num">&lt; 06 / MENSAJE.</div><div class="msg-text">Menos FOMO y más CÓMO. Te ayudamos a aplicar IA para que impacte en tu negocio.</div></div>
+            <div class="msg-item"><div class="msg-num">&lt; 02 / MENSAJE.</div><div class="msg-text"><strong>IA diseñada a medida</strong>, con una demo personalizada al instante.</div></div>
+            <div class="msg-item"><div class="msg-num">&lt; 07 / MENSAJE.</div><div class="msg-text">Tener grandes costos por IA que no podés asociar a resultados, <strong>no suena tan inteligente.</strong></div></div>
+            <div class="msg-item"><div class="msg-num">&lt; 03 / MENSAJE.</div><div class="msg-text">Están los que buscan que te adaptes a la IA. Y los que <strong>adaptamos la IA a tu negocio.</strong></div></div>
+            <div class="msg-item"><div class="msg-num">&lt; 08 / MENSAJE.</div><div class="msg-text">En IA, la diferencia entre una consultora tradicional y nosotros, <strong>se nota en la compañía.</strong></div></div>
+            <div class="msg-item"><div class="msg-num">&lt; 04 / MENSAJE.</div><div class="msg-text">Para llegar con IA a resultados extraordinarios, empezá por <strong>optimizar tus procesos</strong> más cotidianos.</div></div>
+            <div class="msg-item"><div class="msg-num">&lt; 09 / MENSAJE.</div><div class="msg-text">Tu data. Tus procesos. Tu gente. Tu empresa. <strong>Tu IA.</strong></div></div>
+            <div class="msg-item"><div class="msg-num">&lt; 05 / MENSAJE.</div><div class="msg-text">Startups de IA aparecen todos los días. Que nazcan con <strong>25 años de respaldo</strong>, solo una.</div></div>
+            <div class="msg-item"><div class="msg-num">&lt; 10 / MENSAJE.</div><div class="msg-text">Desarrollamos IA desde las <strong>particularidades de la tuya.</strong></div></div>
+          </div>
+        </div>
+        <div class="sb-docs">
+          <h3>Tono de marca</h3>
+          <table class="props-table">
+            <tr><th>Característica</th><th>Descripción</th></tr>
+            <tr><td>Directo</td><td>Frases cortas, sin rodeos. La IA como herramienta de negocio concreta.</td></tr>
+            <tr><td>Técnico pero accesible</td><td>Usa jerga de negocio (KPIs, procesos) sin tecnicismos de IA.</td></tr>
+            <tr><td>Provocador</td><td>Challenges al status quo. "Carrera incorrecta", "no suena tan inteligente".</td></tr>
+            <tr><td>Énfasis visual</td><td>Bold en la frase clave de cada mensaje. Nunca en más de una frase.</td></tr>
+            <tr><td>Formato</td><td>Estructura <code>&lt; N / MENSAJE.</code> siempre en PP NeueBit.</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- LAYOUT -->
+      <div id="panel-layout" class="panel">
+        <div class="sb-canvas col">
+          <ul class="layout-rules">
+            <li><span class="rule-num">01</span>Fondo base siempre <code>#0000FF</code>. Todo lo demás se construye sobre él.</li>
+            <li><span class="rule-num">02</span>Cream <code>#EDEFFE</code> reemplaza al blanco. Nunca usar <code>#FFFFFF</code>.</li>
+            <li><span class="rule-num">03</span>Alternancia dark/light en cards: índice par = light, impar = dark.</li>
+            <li><span class="rule-num">04</span>Sombras offset duro sin blur. Nunca <code>rgba</code> con desenfoque.</li>
+            <li><span class="rule-num">05</span>Texturas ASCII al 10–20% de opacidad. Apoyo, nunca protagonistas.</li>
+            <li><span class="rule-num">06</span>Sticky header con <code>border-bottom: 2px solid #EDEFFE</code>.</li>
+            <li><span class="rule-num">07</span>Grid 2 columnas desktop, 1 columna mobile. Sidebar filtros sticky.</li>
+            <li><span class="rule-num">08</span>Marcadores de sección siempre en PP NeueBit/VT323. Nunca en Inter.</li>
+            <li><span class="rule-num">09</span><code>border-radius: 0</code> en todos los elementos. Sin excepciones.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- AI PROMPTS -->
+      <div id="panel-ai" class="panel">
+        <div class="sb-canvas col" style="background:#0000FF;gap:0;padding:0;">
+          <div style="padding:28px 32px 0;">
+            <div style="font-family:'VT323',monospace;font-size:13px;color:rgba(237,239,254,0.5);margin-bottom:6px;letter-spacing:.1em;">// CONTEXTO DE IA PARA DESARROLLADORES</div>
+            <div style="font-family:'VT323',monospace;font-size:28px;color:#EDEFFE;margin-bottom:4px;">USÁ TU IA CON EL DESIGN SYSTEM</div>
+            <div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(237,239,254,0.7);margin-bottom:24px;">Copiá el prompt de tu herramienta y pegalo antes de pedirle que genere componentes.</div>
+          </div>
+
+          <!-- TABS -->
+          <div style="display:flex;border-bottom:2px solid rgba(237,239,254,0.2);padding:0 32px;gap:0;">
+            <button class="ai-tab active" onclick="showAiTab('cursor',this)">Cursor</button>
+            <button class="ai-tab" onclick="showAiTab('claude',this)">Claude / Claude Code</button>
+            <button class="ai-tab" onclick="showAiTab('chatgpt',this)">ChatGPT</button>
+          </div>
+
+          <!-- CURSOR -->
+          <div id="ai-cursor" class="ai-tab-content active" style="padding:24px 32px;">
+            <div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:rgba(237,239,254,0.5);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;">
+              Guardá esto como <code style="background:rgba(237,239,254,0.1);padding:2px 6px;border-radius:2px;">.cursor/rules</code> en la raíz del proyecto. Cursor lo lee automáticamente.
+            </div>
+            <div class="ai-code-block" id="prompt-cursor">---
+description: RESTART Design System — reglas de UI
+globs: ["**/*.tsx", "**/*.jsx", "**/*.css"]
+---
+
+# RESTART Design System
+
+Sos un desarrollador frontend experto en el sistema de diseño de RESTART.
+Siempre seguí estas reglas al generar o modificar componentes.
+
+## Colores
+- Fondo base: #0000FF (azul principal)
+- Reemplazar blanco: #EDEFFE (cream) — NUNCA usar #FFFFFF
+- Texto/sombras: #1F1F1F (dark)
+- Azul alternativo #253D8B: SOLO para impresión, nunca en UI
+
+## Tipografía
+- Títulos H1: PP NeueBit Bold (fallback: 'VT323', monospace) — siempre uppercase
+- Subtítulos H2: PP NeueBit Regular (fallback: 'VT323', monospace) — siempre uppercase
+- Cuerpo / UI: Inter (400, 600, 700)
+- Texturas ASCII: fuente monospace de ancho fijo, opacity 0.10–0.20
+
+## Bordes y sombras
+- Bordes: siempre 2px solid — nunca 1px
+- border-radius: 0 en TODOS los elementos — sin excepciones
+- Sombras: offset duro sin blur → box-shadow: Xpx Xpx 0 COLOR
+  - Small: 4px 4px 0 #1F1F1F  /  4px 4px 0 #EDEFFE
+  - Large: 8px 8px 0 #1F1F1F  /  8px 8px 0 #EDEFFE
+- NUNCA usar box-shadow con blur (ej: 0 4px 8px rgba(...))
+
+## Componentes — Button
+- Font: Inter 700, uppercase, letter-spacing 0.05em
+- Padding: 9px 18px, border-radius: 0
+- primary:   bg #EDEFFE, text #0000FF, border #1F1F1F, shadow dark 4px
+- secondary: bg #0000FF, text #EDEFFE, border #EDEFFE, shadow cream 4px
+- ghost:     bg #0000FF, text #EDEFFE, border #EDEFFE, sin sombra
+- danger:    bg #1F1F1F, text #EDEFFE, border #EDEFFE, shadow cream 4px
+- Hover: inversión de colores (fondo ↔ texto)
+
+## Componentes — Badge
+- border-radius: 0, border: 2px solid, font: Inter 700 uppercase
+- vertical: bg #1F1F1F, text #EDEFFE, border #EDEFFE
+- tech:     bg #0000FF, text #EDEFFE, font VT323, tracking-widest
+- kpi:      bg #EDEFFE, text #0000FF, border #1F1F1F
+
+## Componentes — Card
+- Alternancia por índice: par=light, impar=dark
+- DARK:  body #1F1F1F, header #0000FF, border #EDEFFE, shadow 8px #EDEFFE
+- LIGHT: body #EDEFFE, header #1F1F1F, border #1F1F1F, shadow 8px #1F1F1F
+- Header: grid pattern (linear-gradient #EDEFFE 1px, cada 16px, opacity 0.15)
+- Hover: translateY(-4px), sombra 10px
+
+## Componentes — Input/Search
+- Wrapper: border 2px solid #EDEFFE, bg #0000FF, shadow 4px 4px 0 #1F1F1F
+- Ícono izq: bloque separado bg #EDEFFE, color #0000FF
+- Input text: #EDEFFE, placeholder opacity 60%
+
+## Componentes — Filter Button
+- bg #0000FF, border/text #EDEFFE
+- Active/Hover: bg #EDEFFE, text #0000FF, translateX(4px), shadow dark 4px
+- Label activo: envolver en corchetes → [ Todas ]
+
+## Layout
+- El fondo de toda la app es #0000FF
+- Sticky header: border-bottom 2px solid #EDEFFE, z-index 50
+- Grid: 2 columnas desktop, 1 columna mobile
+- Sidebar de filtros: sticky, ancho fijo w-64
+- Marcadores de sección: ///__NOMBRE, >>>> TÍTULO — siempre en VT323
+- Texturas ASCII de fondo: opacity 0.10–0.20, nunca sobre el texto principal</div>
+            <button class="copy-btn" onclick="copyPrompt('prompt-cursor', this)">Copiar</button>
+          </div>
+
+          <!-- CLAUDE -->
+          <div id="ai-claude" class="ai-tab-content" style="padding:24px 32px;">
+            <div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:rgba(237,239,254,0.5);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;">
+              Guardá esto como <code style="background:rgba(237,239,254,0.1);padding:2px 6px;border-radius:2px;">CLAUDE.md</code> en la raíz del proyecto. Claude Code lo lee automáticamente al iniciar.
+            </div>
+            <div class="ai-code-block" id="prompt-claude"># RESTART Design System — CLAUDE.md
+
+Este proyecto usa el Design System de RESTART. Al generar o modificar
+cualquier componente de UI, respetá estrictamente estas reglas.
+
+## Paleta de colores
+| Token | Valor | Uso |
+|-------|-------|-----|
+| --blue | #0000FF | Fondo base. Uso libre. |
+| --cream | #EDEFFE | Reemplaza al blanco. Nunca usar #FFFFFF. |
+| --dark | #1F1F1F | Texto y sombras. Opcional. |
+| --blue-alt | #253D8B | SOLO print. No usar en UI. |
+
+## Tipografía
+- H1 (títulos): `font-family: 'PP NeueBit', 'VT323', monospace` — bold, uppercase
+- H2 (subtítulos): `font-family: 'PP NeueBit', 'VT323', monospace` — regular, uppercase
+- Cuerpo/UI: `font-family: 'Inter', sans-serif` — 400/600/700
+- ASCII textures: monospace de ancho fijo, opacity 0.10–0.20
+
+## Reglas de estilo (NUNCA romper estas)
+- `border-radius: 0` — sin excepciones en ningún elemento
+- `border: 2px solid` — siempre 2px, nunca 1px
+- Sombras: `box-shadow: Npx Npx 0 #COLOR` — sin blur, sin rgba difuminado
+- #FFFFFF está prohibido — usar #EDEFFE
+
+## Componentes principales
+
+### Button
+```css
+/* base */
+font-family: 'Inter'; font-weight: 700; text-transform: uppercase;
+border: 2px solid; border-radius: 0; padding: 9px 18px;
+/* primary */ background: #EDEFFE; color: #0000FF; border-color: #1F1F1F; box-shadow: 4px 4px 0 #1F1F1F;
+/* secondary */ background: #0000FF; color: #EDEFFE; border-color: #EDEFFE; box-shadow: 4px 4px 0 #EDEFFE;
+/* ghost */ background: #0000FF; color: #EDEFFE; border-color: #EDEFFE;
+/* hover: invertir fondo y texto */
+```
+
+### Card (alternar por índice)
+```
+par  → body: #EDEFFE | header: #1F1F1F | border: #1F1F1F | shadow: 8px 8px 0 #1F1F1F
+impar → body: #1F1F1F | header: #0000FF | border: #EDEFFE | shadow: 8px 8px 0 #EDEFFE
+header texture: linear-gradient(#EDEFFE 1px, transparent 1px) 16px 16px, opacity: 0.15
+```
+
+### Marcadores de sección
+Siempre en VT323/PP NeueBit, nunca en Inter:
+- `///__NOMBRE` → encabezado de sección
+- `>>>> TÍTULO` → acción o continuación
+- `[ X ]` → estado activo
+- `< 01 / ITEM.` → ítem de lista
+
+## Al generar código
+1. Usá Tailwind con colores inline `bg-[#0000FF]` si el proyecto usa Tailwind
+2. Si es CSS puro, usá las variables `var(--blue)`, `var(--cream)`, `var(--dark)`
+3. Siempre generá la variante hover de los botones
+4. Las cards deben recibir un prop `index` para calcular dark/light
+5. No uses `rounded-*` de Tailwind — todo es cuadrado</div>
+            <button class="copy-btn" onclick="copyPrompt('prompt-claude', this)">Copiar</button>
+          </div>
+
+          <!-- CHATGPT -->
+          <div id="ai-chatgpt" class="ai-tab-content" style="padding:24px 32px;">
+            <div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:700;color:rgba(237,239,254,0.5);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;">
+              Pegá esto al inicio de tu conversación en ChatGPT antes de pedir que genere componentes.
+            </div>
+            <div class="ai-code-block" id="prompt-chatgpt">Actuá como un desarrollador frontend experto en el sistema de diseño de RESTART.
+Cada componente que generes debe respetar ESTRICTAMENTE estas reglas:
+
+COLORES:
+- Fondo base de toda la app: #0000FF (azul)
+- Cream #EDEFFE reemplaza al blanco — NUNCA usar #FFFFFF
+- Dark #1F1F1F para texto y sombras
+- #253D8B solo para materiales de impresión, nunca en pantalla
+
+TIPOGRAFÍA:
+- Títulos: PP NeueBit Bold (fallback VT323, monospace) — siempre UPPERCASE
+- Subtítulos/etiquetas de sección: PP NeueBit Regular (fallback VT323)
+- Cuerpo y UI: Inter (400, 600 o 700)
+- Las texturas de fondo ASCII van en monospace, opacity 0.10–0.20
+
+BORDES Y SOMBRAS:
+- border-radius: 0 en absolutamente todos los elementos
+- Bordes: siempre 2px solid, nunca 1px
+- Sombras: offset duro sin blur → "4px 4px 0 #1F1F1F" o "8px 8px 0 #EDEFFE"
+- Prohibido usar box-shadow con blur como "0 4px 12px rgba(0,0,0,0.2)"
+
+BOTONES:
+- primary: bg #EDEFFE, texto #0000FF, borde #1F1F1F, sombra "4px 4px 0 #1F1F1F"
+- secondary: bg #0000FF, texto #EDEFFE, borde #EDEFFE, sombra "4px 4px 0 #EDEFFE"
+- ghost: bg #0000FF, texto #EDEFFE, borde #EDEFFE, sin sombra
+- Hover siempre invierte fondo y texto
+
+CARDS:
+- Alternan dark/light según índice (par=light, impar=dark)
+- Light: body #EDEFFE, header #1F1F1F, borde #1F1F1F, sombra "8px 8px 0 #1F1F1F"
+- Dark: body #1F1F1F, header #0000FF, borde #EDEFFE, sombra "8px 8px 0 #EDEFFE"
+- Header tiene textura de grid: linear-gradient(#EDEFFE 1px, transparent 1px) cada 16px, opacity 0.15
+
+MARCADORES DE SECCIÓN (en VT323, nunca en Inter):
+- ///__NOMBRE → encabezado
+- >>>> TÍTULO → acción
+- [ X ] → estado activo/seleccionado
+- < 01 / MENSAJE. → ítem de lista
+
+LAYOUT:
+- Fondo de toda la app: #0000FF
+- Sticky header: border-bottom 2px solid #EDEFFE
+- Grid: 2 columnas desktop, 1 mobile
+- Sidebar de filtros sticky
+
+Confirmá que entendiste y esperá mis instrucciones para generar componentes.</div>
+            <button class="copy-btn" onclick="copyPrompt('prompt-chatgpt', this)">Copiar</button>
+          </div>
+
+        </div>
+        <div class="sb-docs">
+          <h3>Archivos para el repositorio</h3>
+          <table class="props-table">
+            <tr><th>Herramienta</th><th>Archivo</th><th>Cómo funciona</th></tr>
+            <tr><td>Cursor</td><td><code>.cursor/rules</code></td><td>Cursor lo lee automáticamente en cada sesión. No requiere acción del dev.</td></tr>
+            <tr><td>Claude Code</td><td><code>CLAUDE.md</code></td><td>Claude Code lo carga al iniciar en el directorio del proyecto.</td></tr>
+            <tr><td>ChatGPT</td><td>—</td><td>No lee archivos del repo. Requiere pegar el prompt al inicio de cada conversación.</td></tr>
+          </table>
+          <h3>Tip para el equipo</h3>
+          <table class="props-table">
+            <tr><th>Situación</th><th>Qué hacer</th></tr>
+            <tr><td>Nuevo componente</td><td>Pasale el prompt + descripción de lo que necesitás. Ej: "Creá un card para mostrar un caso de uso con título, descripción y un badge de tecnología".</td></tr>
+            <tr><td>Corregir estilos</td><td>Pegá el componente existente y decile qué está mal. Ej: "Este botón tiene border-radius, corregilo según el design system".</td></tr>
+            <tr><td>Nueva pantalla</td><td>Describí la pantalla y los datos que muestra. La IA sabe cómo estructurar el layout y qué componentes usar.</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- /sb-main -->
+  </div><!-- /sb-root -->
+
+  <script src="app.js"></script>
+</body>
+</html>
